@@ -1,0 +1,203 @@
+{
+  "user": {
+    "id": "user-1",
+    "name": "Ayodimeji",
+    "level": 12,
+    "streak": 7,
+    "xp": 3450,
+    "totalXp": 5000,
+    "avatarUrl": "https://placehold.co/64x64/1A1E2C/D4922A?text=AO"
+  },
+  "documents": [
+    {
+      "id": "doc-1",
+      "title": "Deep Learning Fundamentals",
+      "status": "ready",
+      "pages": 342,
+      "uploadedAt": "2026-05-25T10:30:00Z",
+      "topics": ["backpropagation", "CNNs", "transformers", "optimization"]
+    },
+    {
+      "id": "doc-2",
+      "title": "Linear Algebra for Machine Learning",
+      "status": "processing",
+      "pages": 218,
+      "uploadedAt": "2026-05-29T08:15:00Z",
+      "topics": ["eigendecomposition", "SVD", "matrix calculus"]
+    },
+    {
+      "id": "doc-3",
+      "title": "Statistical Learning Theory",
+      "status": "failed",
+      "pages": 0,
+      "uploadedAt": "2026-05-28T14:22:00Z",
+      "topics": []
+    }
+  ],
+  "chatSessions": [
+    {
+      "id": "session-1",
+      "title": "Backpropagation Walkthrough",
+      "documentIds": ["doc-1"],
+      "messages": [
+        {
+          "id": "msg-1",
+          "role": "user",
+          "content": "Can you explain how backpropagation works in a multi-layer neural network? I'm confused about how gradients flow through the layers.",
+          "timestamp": "2026-05-29T20:45:00Z"
+        },
+        {
+          "id": "msg-2",
+          "role": "assistant",
+          "content": "Backpropagation computes how much each weight contributed to the error by working backwards from the output layer — the chain rule applied recursively through your network.\n\nFor a layer l, the gradient of the loss with respect to the layer's weights is computed as the gradient from the layer above, multiplied by the local gradient of the activation function. This is precisely what's described in equation 6.47 of your notes [1].\n\nThe key insight is that each layer only needs to receive the gradient signal from the layer ahead of it. It doesn't need to know about the full network structure — this locality is what makes backprop computationally tractable [2].",
+          "timestamp": "2026-05-29T20:45:08Z",
+          "citations": [
+            {
+              "id": "cit-1",
+              "documentId": "doc-1",
+              "pageNumber": 47,
+              "snippet": "The gradient of the loss with respect to weights W^(l) is given by δ^(l) · (a^(l-1))^T, where δ^(l) is the error signal backpropagated from layer l+1 through the activation function derivative.",
+              "score": 0.94
+            },
+            {
+              "id": "cit-2",
+              "documentId": "doc-1",
+              "pageNumber": 52,
+              "snippet": "Each layer in a feedforward network computes its gradient signal locally, requiring only the upstream gradient and its own activation values — enabling efficient parallel computation across batch dimensions.",
+              "score": 0.87
+            }
+          ]
+        },
+        {
+          "id": "msg-3",
+          "role": "user",
+          "content": "What's the vanishing gradient problem and how do modern architectures address it?",
+          "timestamp": "2026-05-29T20:47:00Z"
+        },
+        {
+          "id": "msg-4",
+          "role": "assistant",
+          "content": "The vanishing gradient problem occurs when gradients become exponentially smaller as they propagate backwards through many layers. With sigmoid activations, each layer multiplies the gradient by σ'(x) ≤ 0.25 — so in a 10-layer network, the gradient reaching the first layer can be 0.25^10 ≈ 0.000001 times its original magnitude [3].\n\nModern architectures address this through three main strategies:\n\nResidual connections (ResNets) add a direct highway for gradients to flow through, bypassing non-linear transformations. Normalization layers (BatchNorm, LayerNorm) keep activations in a well-conditioned range at every layer. Activation functions like ReLU, GELU, and SwiGLU avoid the saturation regions that cause gradient compression [4].\n\nTransformers use layer normalization at each sub-layer precisely to keep gradient magnitudes stable across the full depth.",
+          "timestamp": "2026-05-29T20:47:11Z",
+          "citations": [
+            {
+              "id": "cit-3",
+              "documentId": "doc-1",
+              "pageNumber": 89,
+              "snippet": "For sigmoid activations f(x) = 1/(1+e^-x), the derivative is bounded by f'(x) ≤ 0.25, causing gradient magnitudes to decrease geometrically with network depth during backpropagation.",
+              "score": 0.91
+            },
+            {
+              "id": "cit-4",
+              "documentId": "doc-1",
+              "pageNumber": 134,
+              "snippet": "Residual connections f(x) + x allow the gradient to flow through the identity mapping unimpeded, while the network learns the residual correction — effectively making deep networks easier to train.",
+              "score": 0.89
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-1",
+      "documentIds": ["doc-1"],
+      "topics": ["backpropagation", "gradient descent"],
+      "difficulty": "medium",
+      "questionCount": 12,
+      "completedAt": "2026-05-28T19:30:00Z",
+      "score": 0.75
+    },
+    {
+      "id": "quiz-2",
+      "documentIds": ["doc-1"],
+      "topics": ["CNNs", "attention mechanisms"],
+      "difficulty": "hard",
+      "questionCount": 15
+    }
+  ],
+  "topicMastery": [
+    {
+      "topic": "Backpropagation",
+      "score": 82,
+      "trend": "up",
+      "lastStudied": "2026-05-29T20:47:00Z"
+    },
+    {
+      "topic": "CNN Architectures",
+      "score": 68,
+      "trend": "stable",
+      "lastStudied": "2026-05-27T15:20:00Z"
+    },
+    {
+      "topic": "Attention Mechanisms",
+      "score": 45,
+      "trend": "up",
+      "lastStudied": "2026-05-26T11:00:00Z"
+    },
+    {
+      "topic": "Optimization Methods",
+      "score": 71,
+      "trend": "down",
+      "lastStudied": "2026-05-24T09:30:00Z"
+    },
+    {
+      "topic": "Regularization",
+      "score": 55,
+      "trend": "stable",
+      "lastStudied": "2026-05-22T14:15:00Z"
+    }
+  ],
+  "analytics": {
+    "todayStats": {
+      "focusMinutes": 94,
+      "sessionsCompleted": 3,
+      "recallScore": 78,
+      "streak": 7
+    },
+    "weeklyHours": [
+      { "day": "Mon", "hours": 2.5 },
+      { "day": "Tue", "hours": 1.75 },
+      { "day": "Wed", "hours": 3.0 },
+      { "day": "Thu", "hours": 0.5 },
+      { "day": "Fri", "hours": 2.25 },
+      { "day": "Sat", "hours": 1.5 },
+      { "day": "Sun", "hours": 1.57 }
+    ]
+  },
+  "studyTasks": [
+    {
+      "id": "task-1",
+      "title": "Review attention mechanism notes",
+      "dueDate": "2026-05-30T23:59:00Z",
+      "priority": "high",
+      "completed": false,
+      "topicTag": "Attention Mechanisms"
+    },
+    {
+      "id": "task-2",
+      "title": "Complete CNN quiz (retake)",
+      "dueDate": "2026-05-31T23:59:00Z",
+      "priority": "medium",
+      "completed": false,
+      "topicTag": "CNN Architectures"
+    },
+    {
+      "id": "task-3",
+      "title": "Read Chapter 8: Regularization",
+      "dueDate": "2026-06-01T23:59:00Z",
+      "priority": "medium",
+      "completed": false,
+      "topicTag": "Regularization"
+    },
+    {
+      "id": "task-4",
+      "title": "Solve gradient descent exercises",
+      "dueDate": "2026-05-28T23:59:00Z",
+      "priority": "low",
+      "completed": true,
+      "topicTag": "Optimization Methods"
+    }
+  ]
+}

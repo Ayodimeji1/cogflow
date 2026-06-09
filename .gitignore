@@ -1,0 +1,33 @@
+# Temporary / backup directories
+frontend-tmp-backup/
+
+# Next.js build output (also covered by frontend/.gitignore)
+frontend/.next/
+frontend/node_modules/
+frontend/out/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Screenshots (dev tool)
+**/temporary screenshots/
+
+# Claude tooling
+.claude/
